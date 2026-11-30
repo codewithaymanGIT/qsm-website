@@ -1,6 +1,5 @@
 # QSM Website Phase 1 (Front End) Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** The public website for Quality Steel and Metals, built as real Next.js code with sample content and published as a private static preview for client review.
 
@@ -8,7 +7,7 @@
 
 **Tech Stack:** Next.js 15, React 19, TypeScript, Tailwind CSS 4, Framer Motion, Lenis, Zod, react-hook-form, Vitest, Playwright (Chromium at /opt/pw-browsers).
 
-**Spec:** `docs/superpowers/specs/2026-10-22-qsm-frontend-design.md`
+**Spec:** `docs/planning/specs/2026-10-22-qsm-frontend-design.md`
 
 ## Global Constraints
 

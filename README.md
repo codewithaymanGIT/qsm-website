@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quality Steel and Metals — Website
 
-## Getting Started
+Product catalogue and enquiry website for Quality Steel and Metals (QSM), a tool and die steel stockist in Pune, with a private admin panel for staff.
 
-First, run the development server:
+- **Public site:** home, products, 9 grade pages, services, steel weight calculator, quote form with drawing upload, about, clients and contact.
+- **Admin panel (`/admin`):** enquiries, products, categories, services, gallery, customer and mill logos, downloads, contact details, SEO and staff users, with Admin, Editor and Sales roles.
+
+**Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, PostgreSQL with Prisma 7, Vitest and Playwright.
+
+## Open in VS Code
+
+1. Install [Node.js 22](https://nodejs.org) and [PostgreSQL 16](https://www.postgresql.org/download/) (or run Postgres in Docker).
+2. Open this folder in VS Code (**File → Open Folder**). Accept the recommended extensions when VS Code offers them.
+3. Copy `.env.example` to `.env` and fill in `DATABASE_URL` for your local database.
+4. In the VS Code terminal:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install                    # also generates the Prisma client
+npx prisma migrate deploy      # creates the tables
+npx tsx scripts/seed-if-empty.ts   # loads the starting catalogue
+npm run admin:create           # creates your admin login
+npm run dev                    # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tests
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npx playwright install chromium   # first time only
+npm test                          # unit tests (Vitest), then browser tests (Playwright)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Tests use a separate database named `qsm_test`; set `E2E_DATABASE_URL` if yours differs.
 
-## Learn More
+## Folder guide
 
-To learn more about Next.js, take a look at the following resources:
+| Folder | What is in it |
+|---|---|
+| `src/app/(site)` | Public pages |
+| `src/app/(admin)` | Admin panel pages and actions |
+| `src/app/api` | Enquiry and upload endpoints |
+| `src/components` | Shared UI, forms, calculator, admin components |
+| `src/lib` | Content loaders, SEO, weight formula, validation |
+| `src/lib/server` | Server-only logic: database, login, uploads, enquiries, rate limits |
+| `prisma` | Database schema, migrations and starting content |
+| `tests` | Unit tests (`tests/unit`) and browser tests (`tests/e2e`) |
+| `docs` | Deployment guide, planning notes and sample files for a test run |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deployment: see `docs/DEPLOY-VERCEL.md`.

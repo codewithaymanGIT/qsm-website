@@ -8,7 +8,9 @@ import { del, get, put } from "@vercel/blob";
 
 export type Area = "media" | "uploads";
 
-export const usingBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+// A store connected the older way sets BLOB_READ_WRITE_TOKEN; the newer way sets BLOB_STORE_ID and the
+// library signs in with the deployment's own OIDC token. Browser-direct uploads still need the read-write token.
+export const usingBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 
 // Runtime-configured folders: tell the bundler not to trace (and package) the whole project from them.
 export const mediaDir = () => path.resolve(/*turbopackIgnore: true*/ process.env.MEDIA_DIR ?? "storage/media");

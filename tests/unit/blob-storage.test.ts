@@ -67,6 +67,16 @@ describe("Vercel Blob storage", () => {
     expect(store.has("media/secret.pdf")).toBe(true);
   });
 
+  it("uses the store when it is connected by store id (OIDC) instead of a token", async () => {
+    vi.stubEnv("BLOB_READ_WRITE_TOKEN", "");
+    vi.stubEnv("BLOB_STORE_ID", "store_test");
+    const f = new FormData();
+    f.set("file", new File([PNG], "logo.png", { type: "image/png" }));
+    const m = await storeMedia((await incomingFile(f, "file"))!, "image");
+    expect(store.get(`media/${m.key}`)).toMatchObject({ access: "private", contentType: "image/png" });
+    vi.stubEnv("BLOB_STORE_ID", "");
+  });
+
   it("stores enquiry drawings under uploads/ with a checksum", async () => {
     const pdf = new TextEncoder().encode("%PDF-1.7\n");
     store.set(incoming("drawing.pdf"), { bytes: pdf, access: "private" });

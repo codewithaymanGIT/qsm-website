@@ -10,10 +10,10 @@ beforeEach(async () => {
 
 describe("first admin from ADMIN_EMAIL / ADMIN_PASSWORD", () => {
   it("creates an admin who can sign in", async () => {
-    const env = { ADMIN_EMAIL: " Owner@Example.com ", ADMIN_PASSWORD: "steel-since-2002", ADMIN_NAME: "Hemant Bansal" };
+    const env = { ADMIN_EMAIL: " Owner@Example.com ", ADMIN_PASSWORD: "steel-since-2002", ADMIN_NAME: "Hemant Agrawal" };
     expect(await createAdminFromEnv(db, env)).toBe("created admin owner@example.com");
     const user = await db.user.findUniqueOrThrow({ where: { email: "owner@example.com" } });
-    expect(user).toMatchObject({ role: "ADMIN", name: "Hemant Bansal" });
+    expect(user).toMatchObject({ role: "ADMIN", name: "Hemant Agrawal" });
     expect((await authenticate("owner@example.com", "steel-since-2002", "203.0.113.9")).ok).toBe(true);
   });
 

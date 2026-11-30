@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/about/", {
     title: "About Us",
     description:
-      "Founded in 2002 by Hemant Bansal, Quality Steel and Metals imports, stocks, distributes and trades tool steel, die steel, plastic mould steel and special alloy steel.",
+      "Founded in 2002 by Hemant Agrawal, Quality Steel and Metals imports, stocks, distributes and trades tool steel, die steel, plastic mould steel and special alloy steel.",
   });
 }
 

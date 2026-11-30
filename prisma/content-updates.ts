@@ -5,6 +5,8 @@ import type { PrismaClient } from "../src/generated/prisma/client";
 
 export const OFFICE_MAP_EMBED = "https://www.google.com/maps?q=18.8031369,73.7181113&z=16&output=embed";
 
+export const OWNERS = "Hemant Agrawal & Mitesh Agrawal";
+
 export const GROUP_COMPANIES = [
   { name: "Kamal Forging Pvt Ltd", role: "Manufacturing unit (forging)", location: "158/11 Belilious Road, 1st Floor, Howrah, West Bengal 711101" },
   { name: "Powerpack Steel Industries Pvt Ltd", role: "Sister concern", location: "Bhilai, Chhattisgarh" },
@@ -55,15 +57,10 @@ const UPDATES: { id: string; run: (db: PrismaClient) => Promise<void> }[] = [
         const v = contact.value as Json;
         const value = {
           ...v,
-          contactName: v.contactName === "Mohit Agrawal" ? "Hemant Bansal & Mitesh Bansal" : v.contactName,
+          contactName: v.contactName === "Mohit Agrawal" ? OWNERS : v.contactName,
           mapEmbedUrl: v.mapEmbedUrl || OFFICE_MAP_EMBED,
         };
         await db.setting.update({ where: { key: "contact" }, data: { value } });
-      }
-      const timeline = await db.setting.findUnique({ where: { key: "timeline" } });
-      if (timeline) {
-        const value = (timeline.value as Json[]).map((e) => ({ ...e, body: (e.body ?? "").replace("Hemant Agrawal", "Hemant Bansal") }));
-        await db.setting.update({ where: { key: "timeline" }, data: { value } });
       }
       await db.setting.upsert({ where: { key: "groupCompanies" }, update: {}, create: { key: "groupCompanies", value: GROUP_COMPANIES } });
     },
@@ -158,6 +155,23 @@ const UPDATES: { id: string; run: (db: PrismaClient) => Promise<void> }[] = [
     async run(db) {
       // The correct Daido Steel logo replaced /mills/daido.png, so the tile takes its proper name again.
       await db.partnerLogo.updateMany({ where: { name: "Daido Metal", kind: "MILL" }, data: { name: "Daido Steel" } });
+    },
+  },
+  {
+    id: "2026-11-30-owners-agrawal",
+    async run(db) {
+      // The owners' surname is Agrawal; text that still says Bansal is corrected, anything else is left alone.
+      const fix = (text: string | null | undefined) => (text ?? "").replaceAll("Hemant Bansal", "Hemant Agrawal").replaceAll("Mitesh Bansal", "Mitesh Agrawal");
+      const contact = await db.setting.findUnique({ where: { key: "contact" } });
+      if (contact) {
+        const v = contact.value as Json;
+        await db.setting.update({ where: { key: "contact" }, data: { value: { ...v, contactName: fix(v.contactName) } } });
+      }
+      const timeline = await db.setting.findUnique({ where: { key: "timeline" } });
+      if (timeline) {
+        const value = (timeline.value as Json[]).map((e) => ({ ...e, body: fix(e.body) }));
+        await db.setting.update({ where: { key: "timeline" }, data: { value } });
+      }
     },
   },
 ];

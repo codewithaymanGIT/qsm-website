@@ -91,7 +91,7 @@ test("about page tells the story without placeholder certificates", async ({ pag
 
 test("contact page shows the owners, the office map and never a warehouse address", async ({ page }) => {
   await page.goto("/contact/");
-  await expect(page.getByText("Hemant Bansal & Mitesh Bansal").first()).toBeVisible();
+  await expect(page.getByText("Hemant Agrawal & Mitesh Agrawal").first()).toBeVisible();
   await expect(page.locator('iframe[title="Office location on Google Maps"]')).toHaveAttribute("src", /q=18\.8031369,73\.7181113/);
   await expect(page.getByRole("link", { name: "Get directions to the office" })).toHaveAttribute("href", /destination=18\.8031369,73\.7181113/);
   await expect(page.locator("main")).not.toContainText(/Nighoje|Chakan|Uno Minda/i);

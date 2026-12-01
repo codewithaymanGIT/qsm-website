@@ -6,17 +6,17 @@ The project's code (about 11,333 lines in 194 files, excluding images and docume
 
 | Member | Part | Slides | Files | Lines |
 |---|---|---|---|---|
-| Misbah Abu Zahid Shaikh | 1. Problem, requirements and design | 3–5 | 39 | 2,168 |
-| Mohammed Ayman Siddiqui | 2. Product catalogue, weight calculator and SEO | 6–8 | 35 | 2,365 |
-| Mohit Agrawal | 3. Enquiries, safe uploads and lead tracking | 9–11 | 39 | 2,352 |
-| Atharva Narharshettiwar | 4. Admin panel, roles and security | 12–14 | 46 | 2,203 |
-| Omeir Ibrahim Nore | 5. Architecture, deployment and testing | 15–17 | 35 | 2,245 |
+| Misbah Abu Zahid Shaikh | 1. Problem, requirements and design | 4–6 | 39 | 2,168 |
+| Mohammed Ayman Siddiqui | 2. Product catalogue, weight calculator and SEO | 7–10 and 24 | 35 | 2,365 |
+| Mohit Agrawal | 3. Enquiries, safe uploads and lead tracking | 3, 11–14 and 25 | 39 | 2,352 |
+| Atharva Narharshettiwar | 4. Admin panel, roles and security | 15–18 | 46 | 2,203 |
+| Omeir Ibrahim Nore | 5. Architecture, deployment and testing | 19–23 | 35 | 2,245 |
 
-Slides 1–2 (cover, running order) and 18–20 (results, challenges, conclusion) are shared. On slide 19 each member presents the challenge from their own part.
+Slides 1–2 (cover, running order) are shared. Slide 3 (the client) and slide 25 (conclusion) are presented by Mohit Agrawal, slide 23 (results) by Omeir Ibrahim Nore, and slide 24 (challenges) by Mohammed Ayman Siddiqui.
 
 ## Part 1: Problem, requirements and design
 
-**Presenter:** Misbah Abu Zahid Shaikh · **Slides:** 3–5 (The client · What buyers need · Quality targets)
+**Presenter:** Misbah Abu Zahid Shaikh · **Slides:** 4–6 (What buyers need · Quality targets · Definition and requirements)
 
 The look and structure of the public site: layout, header and footer, phone call/WhatsApp bar, home page sections, about, contact, services and clients pages, and the colour and type system.
 
@@ -95,7 +95,7 @@ The look and structure of the public site: layout, header and footer, phone call
 
 ## Part 2: Product catalogue, weight calculator and SEO
 
-**Presenter:** Mohammed Ayman Siddiqui · **Slides:** 6–8 (Catalogue · Grade page · Weight calculator)
+**Presenter:** Mohammed Ayman Siddiqui · **Slides:** 7–10 and 24 (Catalogue · Grade page · Weight calculator · Frontend and functionality · Challenges we solved)
 
 Everything about products: category and grade pages, technical data tables, the weight calculator, starting catalogue data, search-engine metadata, and the admin screens for editing products, categories and SEO.
 
@@ -184,7 +184,7 @@ Everything about products: category and grade pages, technical data tables, the 
 
 ## Part 3: Enquiries, safe uploads and lead tracking
 
-**Presenter:** Mohit Agrawal · **Slides:** 9–11 (Enquiry flow · Safe uploads · Lead tracking)
+**Presenter:** Mohit Agrawal · **Slides:** 3, 11–14 and 25 (The client · Enquiry flow · Safe uploads · Lead tracking · Backend and database · Conclusion)
 
 The quote form, how drawings are uploaded and checked, how each enquiry gets a reference number and email alert, and the admin enquiry list, detail page and CSV export.
 
@@ -277,7 +277,7 @@ The quote form, how drawings are uploaded and checked, how each enquiry gets a r
 
 ## Part 4: Admin panel, roles and security
 
-**Presenter:** Atharva Narharshettiwar · **Slides:** 12–14 (Roles · Login · Threats)
+**Presenter:** Atharva Narharshettiwar · **Slides:** 15–18 (Roles · Login · Threats · Validation and security)
 
 Staff sign-in, sessions, password hashing, login lockout, the three roles and their permissions, first-admin setup, user management, and the admin screens for services, gallery, logos, downloads and contact details.
 
@@ -370,7 +370,7 @@ Staff sign-in, sessions, password hashing, login lockout, the three roles and th
 
 ## Part 5: Architecture, deployment and testing
 
-**Presenter:** Omeir Ibrahim Nore · **Slides:** 15–17 (Architecture · Deployment · Testing)
+**Presenter:** Omeir Ibrahim Nore · **Slides:** 19–23 (Architecture · Deployment · Testing · Debugging and modern tools · Results)
 
 How the system fits together: database schema and migrations, data loading and caching, saving admin edits, file storage, build and deploy settings, the live domain, and the automated test setup and whole-site browser tests.
 

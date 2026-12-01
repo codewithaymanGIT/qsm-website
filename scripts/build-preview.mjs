@@ -149,7 +149,7 @@ async function packPage(route, source) {
   });
   // Site images (customer logos, uploads) are embedded too; the host blocks separate image files.
   // Replace every occurrence, including React's page data, or a client re-render restores the blocked URL.
-  for (const src of new Set(html.match(/\/(?:clients|files)\/[\w.-]+\.(?:png|jpe?g|webp)/g) ?? [])) {
+  for (const src of new Set(html.match(/\/(?:clients|files|mills|photos)\/[\w.-]+\.(?:png|jpe?g|webp)/g) ?? [])) {
     const ext = src.split(".").pop();
     const mime = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
     html = html.replaceAll(src, `data:${mime};base64,${(await fetchAsset(src)).toString("base64")}`);

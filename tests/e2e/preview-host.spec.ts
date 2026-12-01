@@ -61,7 +61,8 @@ for (const width of [1440, 390]) {
     // Expected in the preview only: React re-requests the original asset files
     // (blocked; their inlined copies are already applied) and reports a
     // recoverable hydration mismatch (#418) caused by the host's wrapper markup.
-    const expected = /404|Failed to fetch|prefetch|RSC payload|Refused to load .*\/(_next|icon\.svg)|React error #418|^Event$/i;
+    // Newer Chromium words the blocked request as "Loading the script '...' violates ...".
+    const expected = /404|Failed to fetch|prefetch|RSC payload|Refused to load .*\/(_next|icon\.svg)|Loading the \w+ '[^']*\/(_next\/|icon\.svg)|React error #418|^Event$/i;
     const fatal = errors.filter((e) => !expected.test(e));
     expect(fatal).toEqual([]);
   });

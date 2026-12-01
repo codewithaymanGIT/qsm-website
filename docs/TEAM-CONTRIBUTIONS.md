@@ -1,14 +1,16 @@
 # Team contributions: who explains which code
 
-The project's code (about 11,291 lines, excluding images and documents) is split into five parts of similar size. Each part matches one member's section of the presentation, so every member explains the code behind their own slides.
+Live site: https://qualitysteelmetals.com
+
+The project's code (about 11,333 lines in 194 files, excluding images and documents) is split into five parts of similar size. Each part matches one member's section of the presentation, so every member explains the code behind their own slides.
 
 | Member | Part | Slides | Files | Lines |
 |---|---|---|---|---|
 | Misbah Abu Zahid Shaikh | 1. Problem, requirements and design | 3–5 | 39 | 2,168 |
 | Mohammed Ayman Siddiqui | 2. Product catalogue, weight calculator and SEO | 6–8 | 35 | 2,365 |
-| Mohit Agrawal | 3. Enquiries, safe uploads and lead tracking | 9–11 | 39 | 2,340 |
+| Mohit Agrawal | 3. Enquiries, safe uploads and lead tracking | 9–11 | 39 | 2,352 |
 | Atharva Narharshettiwar | 4. Admin panel, roles and security | 12–14 | 46 | 2,203 |
-| Omeir Ibrahim Nore | 5. Architecture, deployment and testing | 15–17 | 35 | 2,215 |
+| Omeir Ibrahim Nore | 5. Architecture, deployment and testing | 15–17 | 35 | 2,245 |
 
 Slides 1–2 (cover, running order) and 18–20 (results, challenges, conclusion) are shared. On slide 19 each member presents the challenge from their own part.
 
@@ -227,12 +229,12 @@ The quote form, how drawings are uploaded and checked, how each enquiry gets a r
 
 </details>
 
-<details><summary>Server logic (9 files, 754 lines)</summary>
+<details><summary>Server logic (9 files, 756 lines)</summary>
 
 | File | Lines |
 |---|---|
 | `src/lib/server/file-check.ts` | 41 |
-| `src/lib/server/file-store.ts` | 48 |
+| `src/lib/server/file-store.ts` | 50 |
 | `src/lib/server/incoming.ts` | 54 |
 | `src/lib/server/leads-admin.ts` | 104 |
 | `src/lib/server/leads.ts` | 117 |
@@ -256,12 +258,12 @@ The quote form, how drawings are uploaded and checked, how each enquiry gets a r
 
 </details>
 
-<details><summary>Tests (10 files, 619 lines)</summary>
+<details><summary>Tests (10 files, 629 lines)</summary>
 
 | File | Lines |
 |---|---|
 | `tests/e2e/admin-leads.spec.ts` | 70 |
-| `tests/unit/blob-storage.test.ts` | 78 |
+| `tests/unit/blob-storage.test.ts` | 88 |
 | `tests/unit/file-check.test.ts` | 33 |
 | `tests/unit/leads-admin.test.ts` | 73 |
 | `tests/unit/leads.test.ts` | 125 |
@@ -370,7 +372,7 @@ Staff sign-in, sessions, password hashing, login lockout, the three roles and th
 
 **Presenter:** Omeir Ibrahim Nore · **Slides:** 15–17 (Architecture · Deployment · Testing)
 
-How the system fits together: database schema and migrations, data loading and caching, saving admin edits, build and deploy settings, and the automated test setup and whole-site browser tests.
+How the system fits together: database schema and migrations, data loading and caching, saving admin edits, file storage, build and deploy settings, the live domain, and the automated test setup and whole-site browser tests.
 
 **Start here in the viva:**
 
@@ -396,7 +398,7 @@ How the system fits together: database schema and migrations, data loading and c
 
 </details>
 
-<details><summary>Database, scripts and config (18 files, 944 lines)</summary>
+<details><summary>Database, scripts and config (18 files, 958 lines)</summary>
 
 | File | Lines |
 |---|---|
@@ -404,7 +406,7 @@ How the system fits together: database schema and migrations, data loading and c
 | `next.config.ts` | 29 |
 | `playwright.config.ts` | 22 |
 | `prisma.config.ts` | 14 |
-| `prisma/content-updates.ts` | 175 |
+| `prisma/content-updates.ts` | 189 |
 | `prisma/migrations/20261022183305_init/migration.sql` | 260 |
 | `prisma/migrations/20261022183315_lead_reference_sequence/migration.sql` | 2 |
 | `prisma/migrations/20261022190907_partner_logo_optional_image/migration.sql` | 2 |
@@ -421,7 +423,7 @@ How the system fits together: database schema and migrations, data loading and c
 
 </details>
 
-<details><summary>Tests (13 files, 816 lines)</summary>
+<details><summary>Tests (13 files, 832 lines)</summary>
 
 | File | Lines |
 |---|---|
@@ -435,7 +437,7 @@ How the system fits together: database schema and migrations, data loading and c
 | `tests/setup/next-cache.ts` | 4 |
 | `tests/setup/reset-db.ts` | 7 |
 | `tests/unit/admin-content.test.ts` | 146 |
-| `tests/unit/content-updates.test.ts` | 49 |
+| `tests/unit/content-updates.test.ts` | 65 |
 | `tests/unit/content.test.ts` | 129 |
 | `tests/unit/test-db-guard.test.ts` | 10 |
 

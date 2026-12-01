@@ -1,7 +1,7 @@
-# Hosting on Vercel (preview / review stage)
+# Hosting on Vercel
 
-Vercel's free Hobby plan is for **non-commercial use**. Use it for the owner's review link;
-move to Vercel Pro or a VPS (Docker, `output: "standalone"`) before the site is used for business.
+Live site: **https://qualitysteelmetals.com** (admin: https://qualitysteelmetals.com/admin/login/).
+For a server of your own instead, the same code builds a standalone Node.js server (Docker, `output: "standalone"`).
 
 ## One-time setup
 
@@ -14,17 +14,33 @@ move to Vercel Pro or a VPS (Docker, `output: "standalone"`) before the site is 
      `ADMIN_PASSWORD` once signed in, so later deploys leave users alone.
    - (Alternative) `ADMIN_SETUP_TOKEN`: unlocks `/admin/setup/` once to create the first admin.
    - `IP_HASH_SALT`: random string; anonymises visitor IPs for rate limits.
-   - Optional: `SITE_URL` (when a domain is added; otherwise the vercel.app address is used),
+   - `SITE_URL=https://qualitysteelmetals.com` (Production): canonical links, sitemap and link previews.
+   - Optional:
      `SMTP_URL`, `MAIL_FROM`, `LEAD_NOTIFY_TO` (enquiry emails; without them enquiries are
      still saved in the admin).
 3. Storage tab: a Postgres database (Neon or Prisma Postgres) and a **Blob store (private)**,
    both connected to the project. The code picks the first `postgres://` address among
    `DATABASE_URL`, `POSTGRES_URL`, `DATABASE_URL_UNPOOLED`, `POSTGRES_URL_NON_POOLING`
    (migrations prefer the unpooled one).
-4. Redeploy after connecting Blob: `BLOB_READ_WRITE_TOKEN` must exist **at build time**, because
-   it switches the forms to browser-to-storage uploads (Vercel rejects request bodies over 4.5 MB).
-5. Sign in at `https://<project>.vercel.app/admin/login/` with ADMIN_EMAIL / ADMIN_PASSWORD
+4. Redeploy after connecting Blob. A store connected the newer way sets `BLOB_STORE_ID` and the
+   site signs in with the deployment's own token; files up to 4.5 MB then go through the server.
+   With `BLOB_READ_WRITE_TOKEN` set **at build time**, forms upload straight from the browser,
+   up to 20 MB (Vercel rejects request bodies over 4.5 MB).
+5. Sign in at `https://qualitysteelmetals.com/admin/login/` with ADMIN_EMAIL / ADMIN_PASSWORD
    (or use `/admin/setup/` with the setup token). Both close for good once a user exists.
+
+## Custom domain (qualitysteelmetals.com)
+
+The domain is registered with Spaceship and added to the Vercel project, with
+`www.qualitysteelmetals.com` redirecting (308) to the main address. DNS records at Spaceship:
+
+| Type | Host | Value |
+|---|---|---|
+| A | `@` | `216.198.79.1` |
+| A | `@` | `64.29.17.1` |
+| CNAME | `www` | `8071e9827b20734f.vercel-dns-017.com` |
+
+Vercel issues and renews the HTTPS certificate (Let's Encrypt) automatically.
 
 ## How files work on Vercel
 

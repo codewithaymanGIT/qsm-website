@@ -2,6 +2,8 @@
 
 Product catalogue and enquiry website for Quality Steel and Metals (QSM), a tool and die steel stockist in Pune, with a private admin panel for staff.
 
+**Live site:** https://qualitysteelmetals.com · **Admin:** https://qualitysteelmetals.com/admin/login/
+
 - **Public site:** home, products, 9 grade pages, services, steel weight calculator, quote form with drawing upload, about, clients and contact.
 - **Admin panel (`/admin`):** enquiries, products, categories, services, gallery, customer and mill logos, downloads, contact details, SEO and staff users, with Admin, Editor and Sales roles.
 
